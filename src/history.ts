@@ -13,6 +13,13 @@ const thousands = new Intl.NumberFormat('de-DE', { useGrouping: true, maximumFra
 
 export const formatPopulation = (population: number | null) => thousands.format(population ?? 0);
 
+// A piece of a cell holds a share of its people: 2 decimals, but never 0 for a piece with people.
+const share = new Intl.NumberFormat('de-DE', {
+  useGrouping: true, maximumFractionDigits: 2, maximumSignificantDigits: 1, roundingPriority: 'morePrecision',
+});
+
+export const formatCellPopulation = (population: number) => share.format(population);
+
 export const formatCoordinates = (markers: LatLng[]) =>
   markers.map(([lat, lng]) => `${lat.toFixed(4)}, ${lng.toFixed(4)}`).join('; ');
 

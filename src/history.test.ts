@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  addEntry, copyText, formatCoordinates, formatPopulation, loadHistory, parseCoordinates, saveHistory, type Entry,
+  addEntry, copyText, formatCellPopulation, formatCoordinates, formatPopulation, loadHistory, parseCoordinates, saveHistory, type Entry,
 } from './history';
 
 const entry = (id: string, population: number | null = 1): Entry => ({
@@ -31,6 +31,17 @@ describe('formatPopulation', () => {
 
   test('no cells inside the polygon (null) counts as 0', () => {
     expect(formatPopulation(null)).toBe('0');
+  });
+});
+
+describe('formatCellPopulation', () => {
+  test.each([
+    [0.36, '0,36'],      // a small piece of a cell: its share, not 0
+    [2, '2'],            // a whole number stays whole
+    [1234.5678, '1.234,57'],
+    [0.004, '0,004'],    // never shows 0 for a piece with people
+  ])('%f -> %s', (n, text) => {
+    expect(formatCellPopulation(n)).toBe(text);
   });
 });
 

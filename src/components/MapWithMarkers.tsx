@@ -3,7 +3,7 @@ import { MapContainer, TileLayer, Marker, Polygon, Tooltip, useMap, useMapEvent 
 import { divIcon, type LatLngExpression, type LeafletEvent, type LeafletMouseEvent, type Marker as LeafletMarker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Cell } from '../api';
-import { formatPopulation, type LatLng } from '../history';
+import { formatCellPopulation, type LatLng } from '../history';
 import { gripSvg, markerSvg } from '../icons';
 import { midpoints } from '../polygon';
 
@@ -65,7 +65,7 @@ export function MapWithMarkers({
       <FitToMarkers markers={markers} fitKey={fitKey} />
       {cells?.map((cell, i) => (
         <Polygon key={`cell-${i}-${cell.polygon[0].join()}`} positions={cell.polygon} pathOptions={cellStyle}>
-          <Tooltip sticky className="w95-tip">{formatPopulation(cell.population)} people</Tooltip>
+          <Tooltip sticky className="w95-tip">{formatCellPopulation(cell.population)} people, by area share</Tooltip>
         </Polygon>
       ))}
       {markers.length >= 2 && <Polygon positions={markers} pathOptions={crossing ? crossingOutline : outline} />}
